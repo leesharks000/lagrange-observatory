@@ -37,7 +37,7 @@ The principal worked example of this proposal is an artificial intelligence that
 | Computing **with** the Moon | Locally fabricated glass, ceramics, optical structures and other engineered lunar materials | Ground demonstrations of some materials and processes; lunar systems unproven |
 | Computing **through** the Moon | Native thermal cycles, elastic wave propagation, illumination and other large-scale physical dynamics | Research hypotheses and, at greater scale, speculation |
 
-The first is the enabling infrastructure. The second begins to change the substrate of the computer. The third changes the boundary of the machine itself. How each level is actually built, from power and heat to fabrication from regolith, is specified in Part IV, §IV.8–IV.21.
+The first is the enabling infrastructure. The second begins to change the substrate of the computer. The third changes the boundary of the machine itself. How each level is actually built, from power and heat to the first native processing element and fabrication from regolith, is specified in Part IV, §IV.8–IV.25.
 
 These levels can coexist. There is no requirement that the first lunar computer be made entirely of lunar matter, and no reason to abandon electronic control where it works. The question is whether the material processes of the Moon can perform increasingly significant operations that would otherwise have to be performed by imported equipment.
 
@@ -365,21 +365,33 @@ Appendix 27A-I carries eleven Phase I subtopics. Two bear on this work, and the 
 Neither is a claim of fit or of award. Read the full subtopic text and the eligibility and registration requirements before deciding; registrations alone can take weeks, which against a 20 January deadline is the binding constraint, not the writing. NASA has been in a communications blackout since subtopic pre-release, so use the public 27A Q&A Hub only. Do not bend whole vision to fit. Later Phase II or payload sponsors only after results; no grant is bankable before award. An example $225k engineering program: $80k founder/technical lead, $70k embedded engineer, $25k science & verification, $20k bench equipment, $15k qualification consultant/testing, $15k allowable overhead/contingency (actual award rules control).
 Day 0–7: seat data and code repository, cost cap, source and scope. Day 8–30: benchmark held-out replay and demo inquiry. Day 30–60: hardware emulator if funded, 10 buyer-discovery conversations, obtain limited lab feasibility quotes only. Day 60–90: paid pilot if available, bench plan/partner and written flight concept spec; provider indicative quote and phase-I grant fit assessment as relevant. Owners: founder research lead, contracted embedded engineer, independent planetary domain reviewer, lab specialist; named individuals not assigned. Gate: no paid lab before funds, no flight procurement before signed interface/price/funding, no public lunar commission promised before operations. Long-run horizon is contingent, not promised dates.
 
-## IV.8 The problem, stated as engineering
+## IV.8 The design requirement
 
-Sections IV.1–IV.7 take the work as far as a first hosted node. Sections IV.8–IV.21 specify what lies beyond it: how a computer is actually built on the Moon, and then out of it.
+Sections IV.1–IV.7 take the work as far as a first hosted node. Sections IV.8–IV.25 specify what lies beyond it: how a computer is actually built on the Moon, and then out of it.
 
-A computer on Earth gets six things free: power, cooling, protection, communication, parts and repair. Mains power arrives on a wire. The atmosphere carries heat away by convection. Air and the magnetic field stop most radiation. Fibre carries the data. A supply chain delivers the parts, and a technician replaces what fails. The Moon gives none of these at the start. On the Moon, building the computer means a sequence of steps in which lunar material, lunar conditions and locally made equipment take over each of the six, one at a time, wherever they can be shown to beat importing.
+A machine **on** the Moon is a necessary control, not the desired end state. A machine **of** the Moon must demonstrate (a) locally sourced matter performing a specified transformation, (b) read/write interfaces, (c) reproducibility and replaceability, and (d) an actual workload calling that transformation. Native mass fraction, operations performed in local material, and operations performed by in-place geological media must be reported separately. Housing and thermal shielding do not count as computation. Memory and processing are separate categories. A geological process not encoded, instrumented, and evaluated as an operation is not yet a computer.
+
+The chosen reference architecture is a hybrid, distributed scientific computer:
+- imported low-power digital controller, fault-tolerant persistent journal, sensor interface and communications;
+- coarse physically inscribed lunar-derived memory, with boot-readable format and indexed pages;
+- interchangeable dielectric wave-processing cartridges fabricated from lunar-derived glass/ceramic;
+- a local mechanical-wave reservoir with digitized input and output; later in-place lunar rock replaces the manufactured test plate;
+- a material fabrication/measurement cell, supervised by a scientific planning agent;
+- asynchronous network of cells with independent recovery and calibration.
+
+No dependency on optical-grade lunar glass or lunar semiconductor manufacturing is assumed for the first material compute experiment.
+
+The build also has to supply what a terrestrial computer receives without asking. A computer on Earth gets six things free: power, cooling, protection, communication, parts and repair. Mains power arrives on a wire. The atmosphere carries heat away by convection. Air and the magnetic field stop most radiation. Fibre carries the data. A supply chain delivers the parts, and a technician replaces what fails. The Moon gives none of these at the start. On the Moon, building the computer means a sequence of steps in which lunar material, lunar conditions and locally made equipment take over each of the six, one at a time, wherever they can be shown to beat importing.
 
 | Function | On Earth | First lunar answer | What the Moon can take over | Where in this Part |
 |---|---|---|---|---|
-| Power | Grid | Lander allocation; imported arrays; batteries | Arrays made from regolith; near-continuous sunlight on polar ridges | IV.10, IV.16 |
-| Cooling | Convection, chilled water | Radiators only | Shade, a cold sky, buried thermal stability | IV.11, IV.17 |
+| Power | Grid | Lander allocation; imported arrays; batteries | Arrays made from regolith; near-continuous sunlight on polar ridges | IV.10, IV.18 |
+| Cooling | Convection, chilled water | Radiators only | Shade, a cold sky, buried thermal stability | IV.11, IV.21 |
 | Protection | Atmosphere, magnetosphere | Radiation-tolerant parts; fault handling | Regolith mass for shielding; burial | IV.12 |
 | Dust | Filters | Electrodynamic dust shielding | — | IV.13 |
 | Communication | Fibre | Direct-to-Earth radio and optical; relays | Local networks between nodes | IV.14 |
-| Parts | Supply chain | Everything imported | Metals, silicon, glass, solar cells, vacuum devices | IV.16 |
-| Repair | Technicians | Redundancy; remote operation | Locally made replacements; replication | IV.19 |
+| Parts | Supply chain | Everything imported | Metals, silicon, glass, solar cells, vacuum devices | IV.18 |
+| Repair | Technicians | Redundancy; remote operation | Locally made replacements; replication | IV.22 |
 
 The test that runs through the rest of this Part is the one in Appendix C: whatever the Moon takes over has to be compared against the imported alternative for the same task, on cost, mass, energy, lifetime and reproducibility.
 
@@ -389,7 +401,7 @@ Build at the south polar ridges, and the reason is that sunlight and deep cold s
 
 Some ground near the south pole is lit for most of the year. On the ridge connecting Shackleton and de Gerlache craters, modelling over the full 18.6-year precession cycle on a 20 m/pixel LOLA terrain model found points in sunlight 92.27% of the time at 2 m above the ground and 95.65% at 10 m [31]. Kaguya topography had earlier found that the best-lit single point was lit 86% of a year, and that two areas less than 10 km apart were collectively lit 94% of it [32]. LOLA's own polar illumination mapping covers the region across a full nutation cycle [33]. Nowhere is permanently illuminated, so a polar computer still needs storage for eclipses, and splitting generation across two ridge sites shortens them. Height matters as well: a mast of a few metres buys several points of illumination.
 
-Beside the lit ridges are the permanently shadowed regions. The Diviner radiometer found cryogenic surface and near-surface regions in the south polar region, and estimated subsurface temperatures of 38 K where LCROSS struck in Cabeus [34]. Diviner also recorded 25 K on the floor of Hermite crater near the north pole, the coldest temperature it measured anywhere [35]. That cold has engineering consequences (IV.17).
+Beside the lit ridges are the permanently shadowed regions. The Diviner radiometer found cryogenic surface and near-surface regions in the south polar region, and estimated subsurface temperatures of 38 K where LCROSS struck in Cabeus [34]. Diviner also recorded 25 K on the floor of Hermite crater near the north pole, the coldest temperature it measured anywhere [35]. That cold has engineering consequences (IV.21).
 
 NASA's nine candidate Artemis III regions include de Gerlache Rim 2 and the Peak near Cabeus B [36]. Building beside the crewed exploration campaign means sharing its landing, power and communications rather than paying for each again.
 
@@ -407,6 +419,8 @@ Power comes in four rungs, each a step up in scale and each carrying its own con
 
 **Rung 4, power made from the Moon.** Blue Origin reports that its Blue Alchemist process makes solar cells, aluminium transmission wire and cover glass from regolith simulant by molten regolith electrolysis, and purifies the silicon to more than 99.999% [39]. Ignatiev and Freundlich proposed fabricating thin-film silicon cells on regolith melted into glass, by evaporation in the ambient lunar vacuum. They put that vacuum at about 10⁻¹⁰ Torr, so no vacuum chamber is needed. Their estimate was that a crawler of about 200 kg could lay out a lunar electric power system reaching 1 MW in several years of operation [40, 41]. These are company and research claims made with simulants and in terrestrial laboratories. A solar array made on the Moon from the Moon is the first part of the computer that the Moon could plausibly supply in quantity, and it is the first test of the whole programme's premise.
 
+The night sets the storage problem wherever the sun is not near-continuous. Example 50 W continuous equipment over a 354-hour night requires 17.7 kWh at load, before storage/conversion margin; 500 W requires 177 kWh. Node 1 is daylight-only unless its provider confirms survival. First cell gates require site-specific solar/night/thermal design; storage alternatives: shutdown with qualified restart, favorable illumination site, external power service. NASA 40 kW fission system is a development program, not available power [37].
+
 ## IV.11 Heat
 
 On the Moon heat leaves only by radiation. A radiator surface at 300 K with an emissivity of 0.9 rejects about 413 W/m² from each side to a cold sky. At 250 K it rejects about 199 W/m² (Appendix E). A 40 kW load therefore needs roughly 97 m² of single-sided radiator at 300 K. A radiator must face away from the Sun and away from sunlit ground, and at the poles both stay near the horizon, so vertical radiators set edge-on to the Sun are the natural geometry.
@@ -414,6 +428,8 @@ On the Moon heat leaves only by radiation. A radiator surface at 300 K with an e
 Below the surface the problem is milder. At the equator Diviner found typical surface temperatures of about 385 K at local noon and 101 K at midnight. The Apollo heat-flow probes measured diurnal mean temperatures of 256 K at 1.3 m depth at the Apollo 17 site and 252 K at 0.8 m at Apollo 15 [42]. Diurnal temperature waves reach only the upper tens of centimetres of regolith, and up to about a metre in solid rock [42]. The computer's vault therefore goes under a regolith berm deep enough that the day–night swing at its walls is negligible. The vault holds the electronics in a stable environment, and the radiators carry the waste heat out. Burial also supplies radiation shielding (IV.12).
 
 Dust degrades radiators, and IV.13 records that this problem now has a flight demonstration.
+
+At cell scale the same arithmetic applies: at ideal 300 K, emissivity 0.9, unobstructed cold sink, ~413 W/m²; a nominal 500 W load needs ~1.21 m² ideal radiator, more in realistic view factors/solar and hot-ground loading. Separate dirty fabrication bay from precision measurement optics and radiators.
 
 ## IV.12 Radiation
 
@@ -438,24 +454,71 @@ The Lunar Laser Communications Demonstration reached 40–622 Mbit/s downlink fr
 
 The archive changes the data budget. A large immutable collection does not need a radio link: it can be written, verified and carried physically, with only incremental records and cryptographic commitments sent electronically (Part I, §IV). Large collections travel as mass. The link is spent on commissions, results and proofs.
 
-## IV.15 The first lunar computer room
+## IV.15 The first native processing element: the dielectric transform cartridge (MDU-01)
 
-What follows is a reference configuration, not a design. It states what a facility of the third power rung (IV.10) has to contain, so that the gap between Node 1 (Part IV, §IV.6) and a lunar computer can be measured.
+**Operation:** a fixed complex linear transform between four independent coherent microwave input channels and four output channels. Initial target: unitary 4-point DFT (discrete Fourier transform), defined by W[k,j] = exp(-2πikj/4)/2. This has a clear digital comparator and relates to spectral/spatial measurement and coherent array processing. An alternative physically attainable filter is acceptable as a *new, explicitly registered* task, not retrospective redefinition of success. The structure need not attain arbitrary matrices or perform nonlinear inference.
 
-- **Power.** A 40 kWe-class supply: fission, or a ridge array with storage. Roughly half goes to computing and half to the facility (thermal control, communications, the archive writer, experiments, margin).
-- **Vault.** Electronics buried under a regolith berm deep enough to damp the diurnal cycle (IV.11), with the berm also serving as shielding (IV.12).
-- **Heat rejection.** About 50 m² of single-sided radiator at 300 K for a 20 kW computing load, mounted vertically, edge-on to the Sun, and dust-shielded (IV.11, IV.13).
-- **Control plane.** A radiation-hardened processor with sole command authority (IV.12).
-- **Computing.** Radiation-tolerant accelerators for inference, scheduling and data selection, under checkpoint discipline, with the language interface kept on Earth. This is Part III's selection system at facility scale.
-- **Archive.** A glass writer. At the demonstrated 3.2 MB/s per beam, one petabyte a year needs about ten beams running continuously (Appendix E). The writer is imported, and so is the medium until the ladder of Part I §IV is climbed.
-- **Communications.** An optical terminal plus a radio relay link (IV.14).
-- **Experiment bay.** Sample handling, the PILOT-01B inscription experiment run on lunar material, and the seismic transducer interface for IV.18.
+Physical precedent: trained passive diffractive layers have performed functions including classification at terahertz wavelengths [60]; lunar simulant studies measure dielectric behavior and loss through 20 GHz, on powders [61]. Neither demonstrates lunar-material diffractive computation.
 
-At the advertised surface rate of $1.2M per kg (Part IV, §IV.6), delivery alone for one metric ton is $1.2 billion. A facility of several tons is therefore not a commercial payload. It belongs to the scale of the exploration campaigns, and it is financed only as a partner in one. The rungs below it, Node 1 and a station of about 100 kg running at 100–500 W across several lunations, are the ones this project can pay for itself (Appendix F).
+Design starting values, all provisional:
+| Parameter | Starting value |
+|---|---|
+| Carrier | 15 GHz (20 mm free-space wavelength), shielded ground test |
+| Input/output | 4 coherent transmit channels, 4 calibrated coherent receive channels; shared oscillator; calibrated reference planes |
+| Computational aperture | 80 × 80 mm; 8 × 8 cells at 10 mm pitch, 3 patterned layers, adjustable 20–100 mm gaps |
+| Media | sintered highlands-type simulant-derived ceramic/glass; imported low-loss dielectric control; no assumed transparency at visible wavelengths |
+| Index assumption | n = 2 (relative permittivity ≈4); measure complex permittivity first |
+| Phase relief | φ = 2π(n−1)t/λ in simplified normal-incidence model. With n=2, 0–20 mm relief yields 0–2π phase; 0.2 mm thickness error corresponds to ~3.6° phase error. Reflections, loss and coupling require full-wave modelling, not scalar formula alone |
+| Maximum plate mass | 0.384 kg each at 3 g/cm³ and full 20 mm thickness; 3 plates ≤1.15 kg bare, excluding mounts, RF channels and housing |
+| Output readout | complex I/Q amplitudes, separately report insertion loss, phase error, noise, gain compensation and calibration energy |
 
-## IV.16 Making the computer from the Moon
+Build sequence:
+1. Acquire characterized highlands and mare simulants; press/sinter or cast through qualified materials lab. Measure density, porosity, complex permittivity and thermal dependence at operating frequency on coupons. No home dust/laser/furnace work.
+2. Measure blank slab and stepped thickness coupon S-parameters using calibrated VNA. Establish attainable amplitude/phase range. Reject excessive loss or irreproducible state.
+3. Simulate finite aperture, port placement, multiple scattering and manufacturing tolerances with full-wave electromagnetic model; optimize 3 layer geometries against W and material constraints. Freeze geometry prior to test.
+4. Fabricate identical topology in control dielectric and candidate lunar-derived material. Measure as-built geometry, attach serial IDs, characterize 16 complex transfer coefficients, estimate one global complex gain on calibration set. No per-output digital matrix correction that performs the target operation instead of the material.
+5. Run at least 1,000 held-out complex vectors, including basis vectors, random amplitudes/phases and stress cases. Compare to digital DFT, empty fixture, blank slab and scrambled pattern. Report singular values, condition number, normalized output RMS error, insertion loss, throughput and input-to-output energy including RF generation/receivers/ADC/controller, not passive component dissipation alone.
+6. Initial functional gate: normalized RMS vector error ≤10% after predeclared scalar calibration, ≤20 dB worst-port insertion loss for nonzero target coefficients, stable after removal/reinstallation; these are provisional design thresholds, not results. Record failures and quantify thermal drift. Compare task utility against cheaper digital execution. If no net advantage, do not deploy as an accelerator.
+7. Integrate into agent as an optional fixed-transform device. For nonlinear processing, use electronic activation/readout initially; no claim that stacked passive linear transforms implement a general neural network.
 
-This is the passage from computing *on* the Moon to computing *with* it. Taken in order of difficulty:
+This is materially encoded computation: changing the geometry changes the mathematical operator. The imported transceiver energizes and reads the device, but the material performs the transformation. The first lunar-made cartridge must be repeat-fabricated, calibrated and used in an actual observation pipeline before further replication.
+
+## IV.16 Material memory (MME-01)
+
+Start with machine-readable surface relief, not 5D storage. Proposed 100 × 100 mm sintered/cast tile, 0.25 mm cell pitch, binary topography = 160,000 gross bits (20 kB decimal); allocate half to fiducials, synchronization, error correction, redundancy and framing: target 10 kB payload. Encode immutable experiment manifest, checksums, calibration data and source identifiers (not only hash commitments). Specify two-dimensional raster order, bit polarity, orientation, open ECC/CRC parameters, version, physical scale and a human-readable bootstrap legend; publish encoding and test vectors. Two copies per deposited epoch on physically distinct tiles. Read using camera, controlled illumination and stage; no network required to decode a tile.
+
+Manufacture: compact/melt and flatten simulant coupons, engrave or mold relief using lab tooling, characterize profilometry and contrast; blind decoder tested without source record; dust occlusion, scratch and thermal/vacuum cycling with independent recovery tests. Target full corrected recovery after agreed qualification sequence, report raw BER by condition. The active index is cached electronically and rebuildable from scanned page manifests. New pages are appended, old pages are not silently overwritten.
+
+High-density comparator: 2026 Project Silica demonstrated 4.8 TB in a 120 × 120 × 2 mm glass plate and 25.6 Mbit/s per beam [1]; this is a terrestrial specialized writer/reader benchmark, not a capability of regolith. Advance to volume inscription only after optical material qualification, reader feasibility and useful-system comparisons. Coarse tile is not economically competitive with ordinary digital storage; it is a low-tech survivable index/manifest experiment.
+
+## IV.17 The native wave processor (MDU-02), and the Moon as its medium
+
+Bench: instrument a ~0.5 m sintered/basalt-like plate with 2 independently driven piezo transducers and 8 receivers; swept excitation across measured useful band (initial search 1–20 kHz), synchronous acquisition at ≥100 ksample/s per channel, controller and readout. Measure impulse responses, cross-talk, drift, ring-down, repeatability and signal-to-noise. Build a time-multiplexed reservoir from digitized receiver histories; train a linear readout on predeclared temporal tasks (delayed-input reconstruction and nonlinear temporal classification, separate linear and nonlinear benchmarks). A linear plate plus electronic nonlinear readout is reported as hybrid, not nonlinear rock.
+
+Controls: electronic delay line/convolution, digitally simulated reservoir, equivalent conventional plate, scrambled input. Test out-of-session, temperature holdouts, reset after ring-down. Count drive, amplification, ADC and readout energy. Native material only progresses if it provides reproducible utility, e.g. memory at lower total resources/greater scientific measurement capability. Geological pilot later: 2 actuators, 8 geophones within 10–50 m, low-energy controlled repeatable signals, calibration across lunar time and site conditions, separate geological scientific result from computing advantage. Passive lunar reverberation alone is not evidence of computational function. Respect heritage, sites, radio/seismic science.
+
+The geological pilot inherits the Moon's own numbers. The Moon rings. Apollo seismometers recorded moonquakes without distinct body-wave arrivals: the energy arrives as a diffuse coda that decays over hours [54]. The long reverberation has been explained by scattering in a high-Q medium, with one interpretation placing a scattering layer about 25 km thick with a Q of 5,000 [55]. Reported Q values for the upper Moon run from about 1,600 to 5,000 [56].
+
+These figures fix the reservoir's memory before anything is built. The amplitude of a wave in a medium of quality factor Q decays by a factor of e in a time of about Q/(πf). At Q = 5,000 that is about 1,600 seconds at 1 Hz, about 320 seconds at 5 Hz, and about 80 seconds at 20 Hz. At Q = 1,600 the figures are about 510, 100 and 25 seconds (Appendix E). A lunar wave reservoir would therefore hold inputs for minutes to tens of minutes. That window suits slow temporal tasks: integrating sensor histories, detecting events across a station network, and recognizing seismic signatures themselves.
+
+Beyond the pilot, the array grows to:
+
+- drilled or emplaced transducers as sources;
+- receivers at spaced distances;
+- a calibration campaign that measures the transfer functions;
+- the test of Part I §VI against a linear convolution model and a digital reservoir of equal resource budget.
+
+NASA's Farside Seismic Suite is planned for Schrödinger basin. It is up to 30 times more sensitive than the Apollo instruments and will operate for at least four and a half months [57]. CNES lists its launch as June 2026. NASA's launch schedule lists the Draper flight that carries it for 2027, and this work defers to NASA [58]. Its record will be the first new lunar seismic baseline in half a century. It is also the first dataset against which a reservoir's channel can be specified.
+
+A reservoir that never beats its digital baseline still produces a better instrument for imaging the lunar interior. That outcome, recorded in Part I §VI, carries over to the build.
+
+## IV.18 The manufacturing cell, and what it can learn to make
+
+Components: metered scoop/feed/sieve, closed handling, controlled furnace or sintering press, refractory mold, annealing/cooling, finishing tool, profilometer/imager, dielectric characterization fixture, cartridge mount and robot/gripper. Import high precision electronics, transducers, optics, tooling and initial spares. Local structural ceramics, functional phase relief and durable memory are independent milestones. Record mass balance from raw feedstock to qualified parts and reject/recycle fraction. Record feedstock variation and trace every part to a batch.
+
+First manufacturing target: 1 kg processed feed per batch; ≥1 functional calibrated cartridge or memory tile made from it, no minimum yield claimed until experiments. Illustrative sensible heat only: 1 kg × 0.8 kJ/(kg·K) × 1,200 K = 0.96 MJ = 0.27 kWh, excludes latent heat, tooling, radiative losses, vacuum system and finishing. Plan sensitivity at 1, 3, 5 kWh electrical/qualified kg, not measured energy. At 1 kg/day that is 42, 125, 208 W mean for the thermal/process allowance, before shared loads; power peaks are separate. 0.5–2 kW manufacturing-cell supply target to be refined after metered bench tests. Concentrated solar heat may reduce electricity but needs tracking, thermal control and eclipse schedule. Do not claim heat from vacuum or free energy.
+
+The cell's first products are structural ceramics, phase-relief cartridges and memory tiles. Its later repertoire is the passage from computing *on* the Moon to computing *with* it, taken in order of difficulty:
 
 1. **Oxygen and metals.** Molten oxide electrolysis passes a current through a melt and separates oxygen from metal. Its development hinged on an anode that would evolve oxygen without being consumed. Allanore, Yin and Sadoway reported chromium-based alloy anodes with limited consumption during iron extraction and oxygen evolution [47]. Blue Origin applies the same principle to regolith simulant, extracting iron, then silicon, then aluminium, with oxygen as the by-product [39].
 
@@ -471,7 +534,33 @@ This is the passage from computing *on* the Moon to computing *with* it. Taken i
 
 The measure is the one from Part I §III.C: net useful capability per kilogram delivered from Earth, after the cost of making and maintaining the local parts. Counting how many parts are local does not measure that.
 
-## IV.17 The cold, and what it does not buy
+## IV.19 The AI runtime: from scientific commission to physical operation
+
+Agent operates on a versioned local experiment ledger. Earth trains or verifies larger models; initial onboard controller runs small sensor model, deterministic scheduler and approved task graph. Use durable queues, explicit units, commands and authorization, signed software versions and resource envelopes. Provide a standard device API:
+- characterize(device, protocol): return calibration H, uncertainty, temperature, valid range, energy, physical IDs;
+- execute(device_id, calibration_id, operation_id, input_vector, tolerance): return raw measurements, reconstructed output, errors, time, power, model/part provenance;
+- fabricate(design_hash, material_batch, process_recipe, budget): approval required; return as-built measurements, accepted/rejected part IDs;
+- append(record), retrieve(page_id), verify(manifest_hash); no silent mutable replacement.
+Digital fallback can be declared, but must not be counted as native execution. Repository of executable task graphs and device calibration maps grows over time. Agent can propose and optimize candidate designs, not self-authorize manufacture, deploy unreviewed firmware or consume unbounded resources.
+
+Worked loop: commission thermal-observation anomaly selection; ingest sensor frames, calibrate sensor/time/geometry; compute a small approved spectral feature transform digitally and via MDU-01; compare scores, preserve full blinded validation/audit inputs; if accepted, invoke physical transform in future runs under calibration and power constraints; append evidence to electronic journal and selected physical tiles; propose material or design improvement; fabricate externally approved revision; requalify; roll back if drift or utility fails. The same scientific investigation can incrementally improve the machine's physical repertoire. No claim that passive material performs language-model training.
+
+## IV.20 The first lunar computer room
+
+What follows is a reference configuration, not a design. It states what a facility of the third power rung (IV.10) has to contain, so that the gap between Node 1 (Part IV, §IV.6) and a lunar computer can be measured.
+
+- **Power.** A 40 kWe-class supply: fission, or a ridge array with storage. Roughly half goes to computing and half to the facility (thermal control, communications, the archive writer, experiments, margin).
+- **Vault.** Electronics buried under a regolith berm deep enough to damp the diurnal cycle (IV.11), with the berm also serving as shielding (IV.12).
+- **Heat rejection.** About 50 m² of single-sided radiator at 300 K for a 20 kW computing load, mounted vertically, edge-on to the Sun, and dust-shielded (IV.11, IV.13).
+- **Control plane.** A radiation-hardened processor with sole command authority (IV.12).
+- **Computing.** Radiation-tolerant accelerators for inference, scheduling and data selection, under checkpoint discipline, with the language interface kept on Earth. This is Part III's selection system at facility scale.
+- **Archive.** A glass writer. At the demonstrated 3.2 MB/s per beam, one petabyte a year needs about ten beams running continuously (Appendix E). The writer is imported, and so is the medium until the ladder of Part I §IV is climbed.
+- **Communications.** An optical terminal plus a radio relay link (IV.14).
+- **Experiment bay.** Sample handling, the PILOT-01B inscription experiment run on lunar material, and the seismic transducer interface for IV.17.
+
+At the advertised surface rate of $1.2M per kg (Part IV, §IV.6), delivery alone for one metric ton is $1.2 billion. A facility of several tons is therefore not a commercial payload. It belongs to the scale of the exploration campaigns, and it is financed only as a partner in one. The gates below it, Node 1 (F1), the 10–25 kg test module (F2) and the pilot fabrication payload (F3), are the scale at which this project can seek its own funding (§IV.24, Appendix F).
+
+## IV.21 The cold, and what it does not buy
 
 The shadowed craters invite a superconducting computer. The physics allows one, but the cold buys less than it first appears to.
 
@@ -485,26 +574,9 @@ The Moon therefore does not make 4 K cheap. What it supplies to a cryogenic comp
 - shade with no solar load;
 - a thermally quiet environment with no convective parasitics.
 
-These lower the parasitic heat load and the mass of the cold structure. They do not lower the Carnot penalty. A superconducting stage is a research line for the fifth rung of the build (IV.21), gated on a measured whole-system comparison that includes the refrigerator, the radiators and the power to run both.
+These lower the parasitic heat load and the mass of the cold structure. They do not lower the Carnot penalty. A superconducting stage is a research line for the facility scale of §IV.24, gated on a measured whole-system comparison that includes the refrigerator, the radiators and the power to run both.
 
-## IV.18 Computing through the Moon: the seismic array
-
-The Moon rings. Apollo seismometers recorded moonquakes without distinct body-wave arrivals: the energy arrives as a diffuse coda that decays over hours [54]. The long reverberation has been explained by scattering in a high-Q medium, with one interpretation placing a scattering layer about 25 km thick with a Q of 5,000 [55]. Reported Q values for the upper Moon run from about 1,600 to 5,000 [56].
-
-These figures fix the reservoir's memory before anything is built. The amplitude of a wave in a medium of quality factor Q decays by a factor of e in a time of about Q/(πf). At Q = 5,000 that is about 1,600 seconds at 1 Hz, about 320 seconds at 5 Hz, and about 80 seconds at 20 Hz. At Q = 1,600 the figures are about 510, 100 and 25 seconds (Appendix E). A lunar wave reservoir would therefore hold inputs for minutes to tens of minutes. That window suits slow temporal tasks: integrating sensor histories, detecting events across a station network, and recognizing seismic signatures themselves.
-
-The build is a bounded array:
-
-- drilled or emplaced transducers as sources;
-- receivers at spaced distances;
-- a calibration campaign that measures the transfer functions;
-- the test of Part I §VI against a linear convolution model and a digital reservoir of equal resource budget.
-
-NASA's Farside Seismic Suite is planned for Schrödinger basin. It is up to 30 times more sensitive than the Apollo instruments and will operate for at least four and a half months [57]. CNES lists its launch as June 2026. NASA's launch schedule lists the Draper flight that carries it for 2027, and this work defers to NASA [58]. Its record will be the first new lunar seismic baseline in half a century. It is also the first dataset against which a reservoir's channel can be specified.
-
-A reservoir that never beats its digital baseline still produces a better instrument for imaging the lunar interior. That outcome, recorded in Part I §VI, carries over to the build.
-
-## IV.19 Growth
+## IV.22 Growth
 
 A 1980 NASA summer study designed a self-replicating lunar manufacturing facility, grown from a seed of about 100 metric tons, that would build copies of itself [59]. The study is a proof of concept on paper, and it names the variable that matters here: closure, the fraction of a factory's own inputs it can make.
 
@@ -515,25 +587,37 @@ The Moon becomes a computer in the strict sense when computing capacity can grow
 - **f_R**, the share of repairs completed with locally made parts;
 - **f_C**, the share of a benchmark computation performed by locally made components.
 
-Each fraction starts at zero. The programme reports all four at every stage, and nothing in it claims growth before they move.
+Each fraction starts at zero. They are the same quantities §IV.8 requires to be reported separately (native mass fraction, operations performed in local material, operations performed by in-place geological media), kept apart from housing and shielding, which do not count as computation. The programme reports all four at every gate, and nothing in it claims growth before they move.
 
-## IV.20 The bound
+## IV.23 The bound
 
-The Moon intercepts about 1.29 × 10¹⁶ W of sunlight (Appendix E). The Landauer limit puts the minimum energy to erase one bit at kT ln 2: about 2.4 × 10⁻²¹ J at 250 K and 3.8 × 10⁻²² J at 40 K. These numbers bound any computer the Moon could become. They are not a plan, and no build reaches them. They are given so that the order of the possible is set by physics and not by ambition. Between the two watts of Node 1 and that bound lie about sixteen orders of magnitude, and every rung of IV.21 is a measured step across them.
+The Moon intercepts about 1.29 × 10¹⁶ W of sunlight (Appendix E). The Landauer limit puts the minimum energy to erase one bit at kT ln 2: about 2.4 × 10⁻²¹ J at 250 K and 3.8 × 10⁻²² J at 40 K. These numbers bound any computer the Moon could become. They are not a plan, and no build reaches them. They are given so that the order of the possible is set by physics and not by ambition. Between the two watts of Node 1 and that bound lie about sixteen orders of magnitude, and every gate of §IV.24 is a measured step across them.
 
-## IV.21 The build, rung by rung
+## IV.24 Scale and deliverable gates
 
-| Rung | What | Scale | Moon supplies | Gate to the next rung |
-|---|---|---|---|---|
-| L0 | Ground laboratory and replay (Parts III–IV) | Under $1k cash; one $15k bench | Data only | Reproducible selection ledger; blind recovery of an inscribed pattern; a paid commission |
-| L1 | Node 1, hosted (Part IV §IV.6) | 1–2 kg; about 2 W; one mission window | Location | Inference, scheduling and provenance verified in flight; returned data that answers a commission |
-| L2 | Station | About 100 kg; 100–500 W; several lunations | Burial; shade | Survives lunar nights; recovers from upsets; operates instruments for more than one investigator |
-| L3 | Computer room (IV.15) | Tons; 40–100 kWe; partnered | Shielding mass; radiative sink | Sustained facility uptime; archive writing; a qualified lunar-glass sample |
-| L4 | Fabrication | MRE plant; paving crawler | Oxygen, metals, solar-grade silicon, glass | f_E above zero, measured; a locally made part in service |
-| L5 | Cold and deep | Cryogenic stage; seismic array | Vacuum insulation, shade; the medium itself | A whole-system win for a cryogenic or reservoir task against an imported baseline |
-| L6 | Growth | Replicating subsystems | Closure | f_M, f_R and f_C rising; imported mass per added unit of capacity falling |
+Rows marked + and F6 are added in v1.1 from §IV.9–IV.23; the rest are the gates of the build specification EA-LUNAR-COMPUTE-BUILD-01 v0.1.
 
-The order matters more than the dates, and this work assigns no dates beyond L1. The earliest rung at which the Moon supplies material rather than location is L4, and L4 rests on two claims made in laboratories with simulants: silicon and wire by molten regolith electrolysis [39, 47], and thin-film cells laid down in vacuum [40, 41]. Those claims are where turning the Moon into a computer stops being a figure of speech and becomes a test that can pass or fail.
+| Stage | Actual machine | Gate | Planning cost |
+|---|---|---|---|
+| G0 | CPU emulation + device API + lunar observation replay | reproducible full experiment, raw audit reserve, failure logging | existing workplan software + founder labor |
+| G1 | Ground MME-01, MDU-01 and MDU-02 bench fixtures, contracted material/RF lab | blinded physical recovery, measured transform and energy; publish negative results | illustrative $75k–200k combined engineering scope; quotations necessary |
+| F1 | 1–2 kg hosted digital/sensor node, ~1–2 W, daylight operation, passive prewritten specimen if feasible | distinct new observation or operation on Moon, remote verifiable recovery | existing workplan ~$2–5M total planning envelope; not material factory |
+| F2 | 10–25 kg hosted or dedicated test module, locally sourced sample obtained by partner, simple low-energy local inscription or calibrated wave experiment | first operation by material originating on Moon, verified by blind control | delivery benchmark alone $12–30M at $1.2M/kg, high power/operations separately negotiated |
+| F3 | 50–100 kg notional pilot fabrication payload, 0.5–2 kW dedicated power target; mass envelope to be engineered, not certified | qualify repeatedly manufactured functional parts; compare delivered-equipment savings per part | $60–120M transport-only at benchmark; power, rover/feedstock acquisition, qualification, infrastructure and operations extra |
+| F3+ | computer room (§IV.20): tons, 40–100 kWe class, buried vault, radiators, glass archive writer; partnered with an exploration campaign | sustained facility uptime; archive writing at scale; a qualified lunar-glass sample | $1.2B per ton at the payload benchmark (Appendix F); not self-financed |
+| F4 | network of independent cells, initially 2–4 stations, then clustered arrays | asynchronous execution, calibration/map drift, meaningful advantage vs standalone station, provenance continuity | no reliable estimate without site, power provider, network and mass design |
+| F4+ | fabrication from regolith (§IV.18): oxygen, metals and solar-grade silicon by molten regolith electrolysis; thin-film cells paved in ambient vacuum | f_E above zero, measured; a locally made power or structural part in service | no reliable estimate; rests on simulant and laboratory claims [39–41, 47] |
+| F5 | in-place landscape-scale processing (elastic wave paths and/or engineered distributed free-space paths) | measured encoding–transformation–readout and task utility; extend baseline only with evidence | speculative; no extrapolated planet-scale price |
+| F5+ | cryogenic stage in shadow (§IV.21) | whole-system win for a cryogenic task, refrigerator, radiators and power included, against an imported baseline | research line; no estimate |
+| F6 | growth (§IV.22): replicating subsystems | f_M, f_R and f_C rising; imported mass per added unit of capacity falling | none |
+
+G1 example $150k engineering envelope: $40k research direction and scientific AI, $35k RF/embedded engineering, $25k materials preparation and characterization, $20k RF lab and fixture time, $10k tile/elastic tests, $5k independent reviewer, $15k reserve. Supersedes neither existing ground-product estimates nor flight qualification; budget is not a quote. No equipment is ordered. G1 staged go/no-go: first $25k coupon+model characterization sprint, then commit additional funds only if an attainable design emerges.
+
+Transit price reference: NASA OIG 2024 CLPS estimates ~$1.2M/kg for 2023 task orders [62]; provider allocation/pricing also recorded in WORKPLAN-01 v0.2. Illustrative 50–100 kg and kW-class targets do not fit 1 W/kg hosted allocation. Independent power/hosting or separately funded infrastructure required. Full preflight mass/power/thermal/radiation, spectrum, interfaces, dust, fault containment, funding and provider acceptance unresolved. No promised bookings or dates.
+
+## IV.25 What the research has to establish
+
+The essential experiment is not the existence of an AI on the Moon. It is whether the AI can bring local matter into its own execution architecture, with qualified reproducible operations and a measurable benefit. Publish both the functional test and the harder economic comparator (cost, energy, launch mass, throughput, reliability, maintenance, scientific value). If ordinary computing wins, retain it; do not inflate an unsuccessful material experiment into planetary computing. Earth analog optical and RF processing are technological antecedents, not lunar achievements. A Moon-scale processor would ultimately be modular, heterogeneous and asynchronous. It is not a global synchronous clocked brain.
 
 ---
 
@@ -709,7 +793,7 @@ Every total was re-added from its line items. All agree. These are planning allo
 
 ---
 
-## Appendix E. Computations for the build (§IV.8–IV.21)
+## Appendix E. Computations for the build (§IV.8–IV.25)
 
 Each figure was computed from its stated inputs. Constants: Stefan–Boltzmann σ = 5.670 × 10⁻⁸ W m⁻² K⁻⁴; Boltzmann k = 1.381 × 10⁻²³ J/K; solar flux at 1 AU S = 1,361 W/m²; lunar radius 1,737.4 km. Emissivity 0.9 is assumed for every radiator.
 
@@ -725,7 +809,7 @@ Each figure was computed from its stated inputs. Constants: Stefan–Boltzmann �
 
 The 43-hour eclipse is a design case, not a measured value for a chosen site. The pack energy density is an assumption, not a cited figure. Area is active area at normal incidence and excludes structure, packing factor, degradation and the cosine losses of a real geometry.
 
-**Heat (§IV.11, §IV.15).**
+**Heat (§IV.11, §IV.20).**
 
 | Claim | Inputs | Result |
 |---|---|---:|
@@ -746,13 +830,13 @@ These are ideal radiators facing a 3 K sky, with no view of sunlit ground and no
 
 The average rate excludes solar particle events. Total dose is the wrong failure mode to design against; single-event effects are the right one.
 
-**Archive writing (§IV.15).**
+**Archive writing (§IV.20).**
 
 | Claim | Inputs | Result |
 |---|---|---:|
 | Beams for 1 PB per year | 10¹⁵ B ÷ (3.2 MB/s × 3.156 × 10⁷ s) | 9.9 beams |
 
-**Silicon (§IV.16).**
+**Silicon (§IV.18).**
 
 | Claim | Inputs | Result |
 |---|---|---:|
@@ -760,7 +844,7 @@ The average rate excludes solar particle events. Total dose is the wrong failure
 
 The result is a stoichiometric upper bound, before process losses and before any purification.
 
-**Cryogenic stage (§IV.17).** The Carnot work to lift heat from a cold stage at T_c and reject it at T_h is (T_h − T_c)/T_c per watt. The heat rejected is T_h/T_c per watt, and the radiator area is that heat divided by 0.9 σ T_h⁴.
+**Cryogenic stage (§IV.21).** The Carnot work to lift heat from a cold stage at T_c and reject it at T_h is (T_h − T_c)/T_c per watt. The heat rejected is T_h/T_c per watt, and the radiator area is that heat divided by 0.9 σ T_h⁴.
 
 | Reject at T_h | Work per W at 4 K (Carnot) | Heat rejected per W | Radiator per W at 4 K |
 |---:|---:|---:|---:|
@@ -772,7 +856,7 @@ The result is a stoichiometric upper bound, before process losses and before any
 
 Practical cryocoolers reach a fraction of Carnot, so real work per watt is several times these figures. Radiator area falls as T_h rises while work rises, and the trade is decided by the mass of power generation against the mass of radiator. The cold surroundings do not appear in either column.
 
-**Seismic memory (§IV.18).** Amplitude e-folding time τ ≈ Q/(πf).
+**Seismic memory (§IV.17).** Amplitude e-folding time τ ≈ Q/(πf).
 
 | Q | 0.5 Hz | 1 Hz | 5 Hz | 20 Hz |
 |---:|---:|---:|---:|---:|
@@ -780,7 +864,7 @@ Practical cryocoolers reach a fraction of Carnot, so real work per watt is sever
 | 2,500 | 1,590 s | 796 s | 159 s | 40 s |
 | 5,000 | 3,180 s | 1,590 s | 318 s | 80 s |
 
-**The bound (§IV.20).**
+**The bound (§IV.23).**
 
 | Claim | Inputs | Result |
 |---|---|---:|
@@ -789,7 +873,28 @@ Practical cryocoolers reach a fraction of Carnot, so real work per watt is sever
 | Landauer energy per bit at 40 K | k × 40 × ln 2 | 3.83 × 10⁻²² J |
 | Orders of magnitude from Node 1 to the bound | log₁₀(1.29 × 10¹⁶ ÷ 2) | 15.8 |
 
-## Appendix F. Build ledger (§IV.15, §IV.21)
+**The build specification's figures (§IV.15–IV.18, §IV.24), recomputed.** Each was checked against its stated inputs; all agree.
+
+| Claim | Inputs | Recomputed | Stated |
+|---|---|---:|---:|
+| Free-space wavelength at 15 GHz | c ÷ 15 GHz | 19.99 mm | 20 mm |
+| Unitary 4-point DFT normalization | 1/√4 | 0.5 | 1/2 |
+| Phase from 20 mm relief at n = 2, λ = 20 mm | 2π (n − 1) t / λ | 2π | 0–2π |
+| Phase error from 0.2 mm thickness error | 360° × 0.2 / 20 | 3.6° | ~3.6° |
+| Maximum plate mass | 80 × 80 × 20 mm × 3 g/cm³ | 0.384 kg | 0.384 kg |
+| Three plates, bare | 3 × 0.384 kg | 1.152 kg | ≤1.15 kg |
+| MME-01 gross bits | (100 mm ÷ 0.25 mm)² | 160,000 bits = 20 kB | 160,000 bits = 20 kB |
+| MME-01 payload at half allocation | 20 kB ÷ 2 | 10 kB | 10 kB |
+| Sensible heat, 1 kg to +1,200 K | 1 kg × 0.8 kJ/(kg·K) × 1,200 K | 0.96 MJ = 0.267 kWh | 0.96 MJ = 0.27 kWh |
+| Mean process power at 1 kg/day | 1, 3, 5 kWh ÷ 24 h | 41.7, 125, 208 W | 42, 125, 208 W |
+| Lunar night | 29.53 d ÷ 2 | 354.4 h | 354 h |
+| Night energy at 50 W and 500 W | 50 W × 354 h; 500 W × 354 h | 17.7 kWh; 177 kWh | 17.7 kWh; 177 kWh |
+| Ideal radiator for 500 W at 300 K | 500 ÷ 413 | 1.21 m² | ~1.21 m² |
+| F2 delivery at $1.2M/kg | 10–25 kg × $1.2M | $12–30M | $12–30M |
+| F3 delivery at $1.2M/kg | 50–100 kg × $1.2M | $60–120M | $60–120M |
+| G1 example engineering envelope | 40 + 35 + 25 + 20 + 10 + 5 + 15 ($k) | $150k | $150k |
+
+## Appendix F. Build ledger (§IV.20, §IV.24)
 
 These are planning figures, not engineering quantities, and none has been quoted by a provider.
 
@@ -797,14 +902,15 @@ These are planning figures, not engineering quantities, and none has been quoted
 
 | Rung | Indicative delivered mass | Delivery alone at benchmark |
 |---|---:|---:|
-| L1 Node 1 | 1–2 kg | $1.2–2.4M |
-| L2 Station | 100 kg | $120M |
-| L3 Computer room | 1,000 kg | $1.2 billion |
-| L3 Computer room | 5,000 kg | $6 billion |
+| F1 Node 1 | 1–2 kg | $1.2–2.4M |
+| F2 test module | 10–25 kg | $12–30M |
+| F3 pilot fabrication payload | 50–100 kg | $60–120M |
+| F3+ computer room | 1,000 kg | $1.2 billion |
+| F3+ computer room | 5,000 kg | $6 billion |
 
-The benchmark is the price of a small payload on a commercial lander. Facilities of tons will not be bought at a per-kilogram payload rate. They arrive as part of exploration campaigns, as partners on cargo landers, or not at all. The table shows why L3 cannot be self-financed and why L1 and L2 can be.
+The benchmark is the price of a small payload on a commercial lander. Facilities of tons will not be bought at a per-kilogram payload rate. They arrive as part of exploration campaigns, as partners on cargo landers, or not at all. The table shows why F3+ cannot be self-financed by this project, and why F1–F3 are the scale at which it can seek its own funding.
 
-**Reference power split for the computer room (§IV.15).**
+**Reference power split for the computer room (§IV.20).**
 
 | Load | Share of 40 kWe |
 |---|---:|
@@ -817,9 +923,9 @@ The benchmark is the price of a small payload on a commercial lander. Facilities
 
 The split is an allocation to be tested, not a derived budget.
 
-## Appendix A, continued. Verification of sources 31–59
+## Appendix A, continued. Verification of sources 31–62
 
-Sources 31–59 were resolved on 30 December 2026. DOI records for items 31–33 and 55 were taken from the Crossref API. The remaining journal records were checked against the publisher or a library record, and every figure quoted was checked against the source text or its abstract. Items behind publisher paywalls (31–34, 42 in its journal form, 47, 49–53, 55) were verified from the open abstract, an open copy where one exists (42 at arXiv:1711.00977; 47 at MIT DSpace; 49 at Zenodo), or a library record. No paywalled full text was obtained.
+Sources 31–62 were resolved on 30 December 2026. DOI records for items 31–33 and 55 were taken from the Crossref API. The remaining journal records were checked against the publisher or a library record, and every figure quoted was checked against the source text or its abstract. Items behind publisher paywalls (31–34, 42 in its journal form, 47, 49–53, 55) were verified from the open abstract, an open copy where one exists (42 at arXiv:1711.00977; 47 at MIT DSpace; 49 at Zenodo), or a library record. No paywalled full text was obtained.
 
 | # | Verified record | What it establishes here | What it does not establish |
 |---|---|---|---|
@@ -852,8 +958,11 @@ Sources 31–59 were resolved on 30 December 2026. DOI records for items 31–33
 | 57 | NASA, "NASA to Measure Moonquakes With Help From InSight Mars Mission"; NASA/JPL, *Farside Seismic Suite* | Two seismometers for Schrödinger basin, up to 30 times more sensitive than Apollo's, operating at least 4.5 months | A launch date (see 58) |
 | 58 | CNES, *FSS* project page; NASA, *CLPS Flight: Draper* launch schedule | CNES gives a June 2026 launch; NASA's schedule gives 2027 for the Draper flight | Which date will hold. Left unresolved, deferring to NASA |
 | 59 | Freitas & Gilbreath (eds.), *Advanced Automation for Space Missions*, NASA CP-2255 (1982), ch. 5 | A self-replicating lunar manufacturing facility designed from a seed of about 100 metric tons | Feasibility. A 1980 summer-study design |
+| 60 | Lin, Rivenson, Yardimci, Veli, Luo, Jarrahi & Ozcan, "All-optical machine learning using diffractive deep neural networks," *Science* (2018), doi:10.1126/science.aat8084; open copy arXiv:1804.08711 | Passive diffractive layers, designed by deep learning, performing functions including classification at terahertz wavelengths | A lunar microwave cartridge, or diffractive computation in lunar material |
+| 61 | Ramos Somolinos, Plaza Gallardo, Cidrás Estévez, Stepanyan, Cowley, Auñón Marugán & Poyatos Martínez, "Electromagnetic Characterization of EAC-1A and JSC-2A Lunar Regolith Simulants," *Materials* **17**(15), 3633 (2024), doi:10.3390/ma17153633 | Dielectric measurements of regolith simulants from 400 MHz to 20 GHz at room temperature, on loose and compacted powders | Dense sintered samples, which the paper discusses only as a future application; MDU-01's media must be measured |
+| 62 | NASA Office of Inspector General, *NASA's Commercial Lunar Payload Services Initiative*, IG-24-013 (6 June 2024) | The audit of CLPS cost and schedule as a benchmark source | The ~$1.2M/kg figure for 2023 task orders as carried in the build specification was not located in the text accessible on 30 December 2026; the figure stands on the Astrobotic page (item 22) until it is |
 
-**Which new sources carry the weight.** Item 31 for where to build, item 43 for what the electronics face, items 39–41 for the one step at which the Moon begins to supply the computer's material, and item 52 with Appendix E's cryogenic table for the limit on what the cold buys.
+**Which new sources carry the weight.** Item 31 for where to build, item 43 for what the electronics face, items 39–41 for the one step at which the Moon begins to supply the computer's material, item 52 with Appendix E's cryogenic table for the limit on what the cold buys, and items 60–61 for how far the first native processing element stands from its precedents.
 
 ---
 
@@ -919,5 +1028,8 @@ Sources 31–59 were resolved on 30 December 2026. DOI records for items 31–33
 57. NASA, "NASA to Measure Moonquakes With Help From InSight Mars Mission." https://www.nasa.gov/solar-system/moon/nasa-to-measure-moonquakes-with-help-from-insight-mars-mission/ ; NASA/JPL, *Farside Seismic Suite*. https://www.jpl.nasa.gov/missions/farside-seismic-suite/
 58. CNES, *FSS*. https://cnes.fr/en/projects/fss ; NASA, *CLPS Flight: Draper*. https://www.nasa.gov/?p=887950
 59. Freitas & Gilbreath (eds.), *Advanced Automation for Space Missions*, NASA Conference Publication 2255 (1982), ch. 5, "Replicating Systems Concepts: Self-Replicating Lunar Factory and Demonstration." https://ntrs.nasa.gov/citations/19830007081
+60. Lin, Rivenson, Yardimci, Veli, Luo, Jarrahi & Ozcan, "All-optical machine learning using diffractive deep neural networks," *Science* (2018). https://doi.org/10.1126/science.aat8084 · open copy: https://arxiv.org/abs/1804.08711
+61. Ramos Somolinos et al., "Electromagnetic Characterization of EAC-1A and JSC-2A Lunar Regolith Simulants," *Materials* **17**(15), 3633 (2024). https://doi.org/10.3390/ma17153633
+62. NASA Office of Inspector General, *NASA's Commercial Lunar Payload Services Initiative*, IG-24-013 (6 June 2024). https://oig.nasa.gov/wp-content/uploads/2024/06/final-report-ig-24-013-nasas-commercial-lunar-payload-services-initiative.pdf
 
-Sources 1–30 resolved 29 December 2026; sources 31–59 resolved 30 December 2026. Items 9–13 and 30 are the author's own prior work, dated and public. Verification method, bounds and access status for each are in Appendix A and its continuation.
+Sources 1–30 resolved 29 December 2026; sources 31–62 resolved 30 December 2026. Items 9–13 and 30 are the author's own prior work, dated and public. Verification method, bounds and access status for each are in Appendix A and its continuation.
